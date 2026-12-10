@@ -1,9 +1,9 @@
 import { useEffect, useState, createContext, useContext } from "react";
 import { Routes, Route, NavLink, Link, useLocation, useNavigate } from "react-router-dom";
 import { Menu, X } from "lucide-react";
-import { request, hasAdminBackend as hasBackend, hasSupabase } from "./api";
+import { request, hasAdminBackend as hasBackend } from "./api";
 import { contact } from "../shared/data";
-import { Brand, Button, Arrow, Modal, Field, Notice } from "./components/UI";
+import { Brand, Button, Arrow, Field, Notice } from "./components/UI";
 import Home from "./pages/Home";
 import Packages from "./pages/Packages";
 import Planner from "./pages/Planner";
@@ -13,7 +13,6 @@ const AuthContext = createContext();
 export const useAuth = () => useContext(AuthContext);
 export default function App() {
   const [user, setUser] = useState(null),
-    [login, setLogin] = useState(false),
     [mobile, setMobile] = useState(false);
   const location = useLocation();
   useEffect(() => {
@@ -33,7 +32,8 @@ export default function App() {
     sessionStorage.removeItem("gumshuda-token");
     setUser(null);
   };
-  const auth = { user, setUser, openLogin: () => setLogin(true), logout };
+  const navigate = useNavigate();
+  const auth = { user, setUser, openLogin: () => navigate("/login"), logout };
   return (
     <AuthContext.Provider value={auth}>
       <a
@@ -68,9 +68,9 @@ export default function App() {
               {user?.role === "admin" && <NavLink to="/admin">Manage packages</NavLink>}
               <button
                 className="text-button mobile-auth"
-                onClick={user ? logout : () => setLogin(true)}
+                onClick={user ? logout : () => navigate("/signup")}
               >
-                {user ? "Log out" : "Log in"}
+                {user ? "Log out" : "Sign up / Log in"}
               </button>
             </div>
             <div className="nav-actions">
@@ -79,8 +79,8 @@ export default function App() {
                   Log out
                 </button>
               ) : (
-                <button className="text-button" onClick={() => setLogin(true)}>
-                  Log in
+                <button className="text-button" onClick={() => navigate("/signup")}>
+                  Sign up / Log in
                 </button>
               )}
               <Button to="/planner">
@@ -96,6 +96,8 @@ export default function App() {
           <Route path="/packages" element={<Packages />} />
           <Route path="/planner" element={<Planner />} />
           <Route path="/stories" element={<Stories />} />
+          <Route path="/signup" element={<Account key="signup" signup />} />
+          <Route path="/login" element={<Account key="login" />} />
           <Route path="/admin" element={<Admin />} />
           <Route
             path="*"
@@ -144,14 +146,14 @@ export default function App() {
           </div>
         </footer>
       )}
-      {login && <Login onClose={() => setLogin(false)} />}
+
     </AuthContext.Provider>
   );
 }
-function Login({ onClose }) {
+function Account({ signup = false }) {
   const navigate = useNavigate();
   const { setUser } = useAuth(),
-    [signup, setSignup] = useState(false),
+    [message, setMessage] = useState(""),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
   async function submit(e) {
@@ -164,10 +166,13 @@ function Login({ onClose }) {
         method: "POST",
         body: JSON.stringify(values),
       });
+      if (r.confirmEmail) {
+        setMessage("Check your inbox for the confirmation link, then log in here.");
+        return;
+      }
       sessionStorage.setItem("gumshuda-token", r.token);
       setUser(r.user);
-      onClose();
-      if (r.user.role === "admin") navigate("/admin");
+      navigate(r.user.role === "admin" ? "/admin" : "/");
     } catch (e) {
       setError(e.message);
     } finally {
@@ -175,15 +180,13 @@ function Login({ onClose }) {
     }
   }
   return (
-    <Modal
-      title={signup ? "Start your next chapter" : "Welcome back"}
-      onClose={onClose}
-    >
-      <p className="muted">
-        {hasSupabase
-          ? "Sign in with your owner account to manage travel packages."
-          : "Save your journeys and share the moments that stay with you."}
+    <section className="container page account-page">
+      <div className="panel account-box">
+      <h1>{signup ? "Create your account" : "Welcome back"}</h1>
+      <p>{signup ? "Already have an account?" : "New to Gumshuda?"}{" "}
+        <Link className="text-button" to={signup ? "/login" : "/signup"}>{signup ? "Log in" : "Create an account"}</Link>
       </p>
+      <Notice>{message}</Notice>
       {!hasBackend ? (
         <Notice>
           Online accounts are coming soon. You can already explore packages,
@@ -213,26 +216,13 @@ function Login({ onClose }) {
             <small className="muted">Use at least 12 characters.</small>
           )}
           <Notice error>{error}</Notice>
-          <Button disabled={busy}>
+          <Button disabled={busy || Boolean(message)}>
             {busy ? "Please wait…" : signup ? "Create account" : "Log in"}{" "}
             <Arrow />
           </Button>
-          {!hasSupabase && (
-            <button
-              type="button"
-              className="text-button"
-              onClick={() => {
-                setSignup(!signup);
-                setError("");
-              }}
-            >
-              {signup
-                ? "Already have an account? Log in"
-                : "New here? Create an account"}
-            </button>
-          )}
         </form>
       )}
-    </Modal>
+    </div>
+    </section>
   );
 }

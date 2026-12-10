@@ -31,7 +31,7 @@ export async function supabaseUser() {
   return {
     id: user.id,
     email: user.email,
-    name: "Gumshuda team",
+    name: user.user_metadata?.name || (admin ? "Gumshuda team" : "Traveller"),
     role: admin ? "admin" : "customer",
   };
 }
@@ -62,10 +62,15 @@ export async function supabaseRequest(path, options = {}) {
     );
     return { token: result.session.access_token, user: await supabaseUser() };
   }
-  if (path === "/auth/register")
-    throw new Error(
-      "Admin accounts are created by the site owner. Customer registration is not enabled.",
-    );
+  if (path === "/auth/register") {
+    const result = unwrap(await supabase.auth.signUp({
+      email: body.email,
+      password: body.password,
+      options: { data: { name: body.name }, emailRedirectTo: window.location.origin + window.location.pathname },
+    }));
+    if (!result.session) return { confirmEmail: true };
+    return { token: result.session.access_token, user: await supabaseUser() };
+  }
   if (!path.startsWith("/admin/"))
     throw new Error("This feature is not enabled. Please enquire on WhatsApp.");
   const user = await supabaseUser();

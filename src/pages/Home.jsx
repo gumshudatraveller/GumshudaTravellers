@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Button, Arrow, PackageCard, Notice } from "../components/UI";
 import { asset, getPackages } from "../api";
 import { images } from "../../shared/data";
+import DiscoverSections from "../components/DiscoverSections";
 import TripDetails from "../components/TripDetails";
 export default function Home() {
   const [packages, setPackages] = useState([]),
@@ -69,13 +70,10 @@ export default function Home() {
         </div>
         <Notice error>{error}</Notice>
         <div className="package-grid home-grid">
-          {packages.slice(0, 3).map((p, i) => (
+          {packages.slice(0, 3).map((p) => (
             <PackageCard
               key={p.id}
-              trip={{
-                ...p,
-                image: [images.manali, images.spiti, images.kerala][i],
-              }}
+              trip={p}
               home
               onOpen={setSelected}
             />
@@ -123,6 +121,7 @@ export default function Home() {
           </Link>
         </div>
       </section>
+      <DiscoverSections packages={packages} error={error} onOpen={setSelected} />
       {selected && (
         <TripDetails trip={selected} onClose={() => setSelected(null)} />
       )}

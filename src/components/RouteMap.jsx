@@ -83,8 +83,8 @@ export default function RouteMap({ region, stops, onChange }) {
     if (bounds.length)
       map.fitBounds(bounds, { padding: [35, 35], maxZoom: 11 });
   }, [mode, region, stops.join(",")]);
-  function add(id) {
-    if (!stops.includes(id)) onChange([...stops, id]);
+  function toggleStop(id) {
+    onChange(stops.includes(id) ? stops.filter(stop => stop !== id) : [...stops, id]);
     setMode("map");
   }
   function choose(id) {
@@ -197,11 +197,11 @@ export default function RouteMap({ region, stops, onChange }) {
           <h4>Explore around {selected.name}</h4>
           <button
             className="text-button tiny"
-            disabled={stops.includes(selected.id)}
-            onClick={() => add(selected.id)}
+            aria-label={(stops.includes(selected.id) ? "Remove " : "Add ") + selected.name}
+            onClick={() => toggleStop(selected.id)}
           >
             {stops.includes(selected.id)
-              ? "In your route ✓"
+              ? "Remove from route"
               : "+ Add this place"}
           </button>
           <p className="tiny muted">
@@ -216,10 +216,10 @@ export default function RouteMap({ region, stops, onChange }) {
             <small>{p.km.toFixed(1)} km</small>
             <button
               className="text-button"
-              disabled={stops.includes(p.id)}
-              onClick={() => add(p.id)}
+              aria-label={(stops.includes(p.id) ? "Remove " : "Add ") + p.name}
+              onClick={() => toggleStop(p.id)}
             >
-              {stops.includes(p.id) ? "Added ✓" : "+ Add"}
+              {stops.includes(p.id) ? "Remove" : "+ Add"}
             </button>
           </div>
         ))}

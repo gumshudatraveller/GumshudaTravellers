@@ -8,7 +8,7 @@ export function Enquiry({ trip, plan, onDone }) {
     [message, setMessage] = useState(""),
     [error, setError] = useState("");
   const description = plan
-    ? `${plan.caption}\n${plan.startDate} · ${plan.nights} nights · ${plan.travelers} travelers\nRoute: ${plan.stops.join(", ")}\nTransport: ${plan.transport}\nCaptain: ${plan.captain ? "Yes" : "No"} · Photographer: ${plan.photographer ? "Yes" : "No"} · Marshal: ${plan.marshal ? "Yes" : "No"}`
+    ? `${plan.caption}\n${plan.startDate} · ${plan.nights} nights · ${plan.travelers} travelers\nRoute: ${plan.stops.join(", ")}\nDay-by-day itinerary:\n${(plan.itinerary || []).map((day, i) => `Day ${i + 1}: ${day}`).join("\n")}\nTransport: ${plan.transport}\nCaptain: ${plan.captain ? "Yes" : "No"} · Photographer: ${plan.photographer ? "Yes" : "No"} · Marshal: ${plan.marshal ? "Yes" : "No"}`
     : `${trip.title} · ${trip.nights} nights · ${trip.priceOnRequest ? "Price on request" : `From ${money(trip.price)} per person`}`;
   const [details, setDetails] = useState({
     name: "",
