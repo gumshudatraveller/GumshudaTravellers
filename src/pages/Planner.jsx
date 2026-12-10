@@ -103,7 +103,7 @@ export default function Planner() {
   const [plan, setPlan] = useState(loadPlan),
     [review, setReview] = useState(false),
     [saved, setSaved] = useState(true),
-    [editing, setEditing] = useState(null);
+    [tab, setTab] = useState("map");
   const [params] = useSearchParams();
   const total = estimate(plan);
   const update = (values) => setPlan((p) => ({ ...p, ...values }));
@@ -314,16 +314,21 @@ export default function Planner() {
           </small>
         </aside>
         <div className="planner-main">
-          <RouteMap
+          <div className="planner-switch" aria-label="Trip builder views">
+            <button aria-pressed={tab === "map"} onClick={() => setTab("map")}>Route map</button>
+            <button aria-pressed={tab === "days"} onClick={() => setTab("days")}>Day-by-day itinerary</button>
+          </div>
+          {tab === "map" && <RouteMap
             region={plan.region}
             stops={plan.stops}
             onChange={(stops) => update({ stops })}
-          />
+          />}
+          {tab === "map" && <Button secondary onClick={() => setTab("days")}>Build my day-by-day itinerary</Button>}
           <div className="planner-bottom">
-            <section className="panel daily">
+            <section className="panel daily" hidden={tab !== "days"}>
               <h3>Your journey, one day at a time</h3>
               <p className="tiny muted">
-                Reorder stops or add your own discoveries.
+                Write the places, activities and overnight stay for each day.
               </p>
               <ol className="days">
                 {Array.from({ length: plan.nights + 1 }, (_, i) => (
@@ -333,35 +338,12 @@ export default function Planner() {
                       <small className="eyebrow">
                         {dateAdd(plan.startDate, i)} · DAY {i + 1}
                       </small>
-                      {editing === i ? (
-                        <input
-                          aria-label={`Day ${i + 1} itinerary`}
-                          value={dayText(i)}
-                          onChange={(e) =>
-                            update({
-                              notes: { ...plan.notes, [i]: e.target.value },
-                            })
-                          }
-                          onBlur={() => setEditing(null)}
-                          autoFocus
-                        />
-                      ) : (
-                        <>
-                          <h4>{dayText(i)}</h4>
-                          <p className="tiny muted">
-                            {i === plan.nights
-                              ? "Check out · Travel home"
-                              : `Stay in ${plan.region} · 1 night`}
-                          </p>
-                        </>
-                      )}
+                      <textarea aria-label={`Day ${i + 1} itinerary`} rows={3}
+                        value={plan.notes[i] ?? dayText(i)}
+                        placeholder={`Add activities for day ${i + 1}`}
+                        onChange={(e) => update({ notes: { ...plan.notes, [i]: e.target.value } })}
+                      />
                     </div>
-                    <button
-                      className="text-button tiny"
-                      onClick={() => setEditing(i)}
-                    >
-                      Edit
-                    </button>
                   </li>
                 ))}
               </ol>

@@ -2593,3 +2593,31 @@ td small {
 .media-grid .button { margin-top: 12px; font-size: 12px; }
 
 .admin-shell .dropzone > input, .admin-package-editor .dropzone > input { position: static; width: 100%; height: auto; opacity: 1; padding: 10px; cursor: pointer; }
+
+.brand { display: inline-grid; grid-template-columns: auto 1fr; align-items: center; column-gap: .65rem; align-content: center; }
+.brand img { grid-row: 1 / 3; }
+.brand small { grid-column: 2; margin-top: .15rem; }
+button.card-photo { display: block; width: 100%; border: 0; padding: 0; cursor: pointer; }
+.trip-title { font: inherit; color: inherit; text-align: left; background: transparent; padding: 0; border: 0; cursor: pointer; }
+.trip-title:hover { text-decoration: underline; }
+.account-box { max-width: 34rem; margin: auto; padding: clamp(1.5rem, 5vw, 3rem); }
+.account-box h1 { font-size: clamp(2rem, 5vw, 3rem); }
+.account-box .field input, .daily textarea { width: 100%; border: 1px solid #778e81; padding: .75rem; border-radius: .5rem; background: white; }
+.account-box input:focus-visible, .daily textarea:focus-visible { outline: 3px solid #176b56; outline-offset: 2px; }
+.daily textarea { resize: vertical; font: inherit; margin-top: .4rem; }
+.daily .days li > div { flex: 1; }
+.planner-switch { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.planner-switch button { border: 1px solid #70867a; border-radius: 2rem; padding: .65rem 1rem; color: var(--ink); background: white; }
+.planner-switch button[aria-pressed=true] { background: var(--ink); color: white; }
+.route-panel + .button { margin-top: 1rem; }
+.planner-bottom:has(.daily[hidden]) { grid-template-columns: 1fr; }
+.discovery section { border-top: 1px solid var(--line); padding: clamp(2rem, 5vw, 4rem) 0; }
+.discovery h2 { margin-bottom: 1rem; }
+.weekend-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: 1rem; }
+.weekend-grid article { padding: 1.5rem; }
+.discovery details { border-bottom: 1px solid var(--line); padding: 1rem 0; }
+.discovery summary { cursor: pointer; font-weight: 600; }
+.reel-feature { display: flex; align-items: center; flex-wrap: wrap; gap: 2rem; }
+.departure-list { padding: 0; list-style: none; }
+.departure-list button { display: flex; width: 100%; gap: 1rem; flex-wrap: wrap; align-items: center; background: white; color: var(--ink); border: 1px solid var(--line); padding: 1rem; text-align: left; }
+.departure-list button span { margin-left: auto; }

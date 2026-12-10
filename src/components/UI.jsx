@@ -99,14 +99,14 @@ export function Notice({ children, error = false }) {
 export function PackageCard({ trip, home = false, onOpen }) {
   return (
     <article className={`package-card ${home ? "home-card" : ""}`}>
-      <div className="card-photo">
+      <button type="button" className="card-photo" aria-label={`View ${trip.title}`} onClick={() => onOpen(trip)}>
         <img src={asset(trip.image)} alt={trip.title} loading="lazy" />
         <span className="badge">
           {trip.nights}N / {trip.nights + 1}D
         </span>
-      </div>
+      </button>
       <div className="card-content">
-        <h3>{home ? trip.homeTitle || trip.title : trip.title}</h3>
+        <h3><button className="trip-title" onClick={() => onOpen(trip)}>{home ? trip.homeTitle || trip.title : trip.title}</button></h3>
         <p className="muted tiny">{trip.route.join(" · ")}</p>
         {!home && (
           <p className="muted tiny inclusions">
