@@ -35,7 +35,12 @@ function Details({trip, close, choose}) {
   return <Modal title={trip.title} onClose={close} wide>
     <div className="route-detail">
       <p className="eyebrow">{trip.region} · {trip.days.length-1}N / {trip.days.length}D</p>
+      <figure className="trip-source">
+        <img src={import.meta.env.BASE_URL+trip.photo.file} alt={trip.photo.alt}/>
+        <figcaption><a href={trip.photo.source} target="_blank" rel="noreferrer">{trip.photo.name}</a> · {trip.photo.author} · Wikimedia Commons · <a href={trip.photo.license} target="_blank" rel="noreferrer">{trip.photo.license.split("/").slice(-2).join(" ").toUpperCase().replace("BY","CC BY")}</a> · Resized and converted to WebP</figcaption>
+      </figure>
       <p>{trip.path}</p><p>Suggested months: {trip.season}</p>
+      {trip.days.some(day=>/overnight/i.test(day) && /coach|transfer|drive|journey|travel overnight|delhi overnight/i.test(day)) && <p><strong>Night travel:</strong> The duration includes overnight travel. Ask for the hotel-night breakdown with your quote.</p>}
       <h3>Day by day</h3>
       {trip.days.map((d,i)=><div className="route-day" key={i}><strong>Day {i+1}</strong><p>{d}</p></div>)}
       <details><summary>What will my quote cover?</summary><p>Ask for hotel names, room sharing, transfers, meals and entry tickets in writing. Include your departure city so we can check connections to {trip.path.split(" / ")[0]}. Optional activities and travel to the starting point cost extra unless listed.</p></details>
@@ -80,6 +85,7 @@ export default function RouteGuide(){
       return list.length>0&&<section key={area}><h2>{area==="India"?"Across India":"International ideas"}</h2>
       {area!=="India"&&<p>These are inspiration routes. Ask us about availability before planning flights.</p>}
       <div className="route-grid">{list.map(r=><article key={r.title}>
+        <img className="route-cover" src={import.meta.env.BASE_URL+r.photo.file} alt={r.photo.alt} loading="lazy"/>
         <div><MapPin size={16} aria-hidden/>{r.region}<strong>{r.days.length-1}N / {r.days.length}D</strong></div>
         <h3>{r.title}</h3><p>{r.path}</p><small>{r.style} · {r.season}</small>
         <button className="button secondary" onClick={()=>choose(r)}>View itinerary</button>
