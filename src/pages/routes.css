@@ -1,0 +1,25 @@
+.route-start,.route-start form,.route-count,.route-grid article>div{display:flex;gap:1rem;align-items:center;justify-content:space-between}
+.route-start{padding:clamp(1.3rem,3vw,3rem);background:var(--sage);border-radius:24px;flex-wrap:wrap;margin-block:2rem}
+.route-start h2{font-size:clamp(1.6rem,3vw,2.3rem);margin:0}
+.route-start form{background:white;padding:.6rem .6rem .6rem 1rem;border-radius:2rem;flex:1 1 25rem;min-width:0;max-width:36rem}
+.route-start form input{background:white;color:var(--ink);border:none;font:inherit;flex:1;min-width:0;padding:0}
+.route-guide h1{font-size:clamp(2.5rem,5vw,4.5rem)}
+.route-guide p,.route-detail p{line-height:1.65;margin-block:.8rem}
+.route-guide p a{color:var(--green);text-decoration:underline}
+.route-controls,.route-grid,.route-detail form{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))}
+.route-controls{grid-template-columns:2fr repeat(3,1fr);margin-block:2rem 1rem}
+.route-controls>*,.route-detail form>*{min-width:0}
+.route-guide section,.route-detail h3{margin-top:2rem}
+.route-grid{margin-block:1.4rem 3rem}
+.route-grid article{background:white;border:1px solid var(--line);border-radius:20px;padding:1.4rem;display:flex;flex-direction:column}
+.route-grid article>div{font-size:.875rem;color:var(--green);gap:.35rem}
+.route-grid strong{margin-left:auto;white-space:nowrap}
+.route-grid article h3{font:1.6rem/1.15 "DM Serif Display",serif;margin-top:1.6rem}
+.route-grid small{margin:auto 0 1.25rem;padding-top:1rem;color:var(--green);font-size:.9rem}
+.route-detail summary{cursor:pointer;font-weight:600}
+.route-detail details,.route-day{border-bottom:1px solid var(--line);padding:1rem 0}
+.route-day{display:grid;grid-template-columns:4rem 1fr;line-height:1.65}
+.route-day p{margin:0}
+.route-detail .text-button{display:block;margin-block:.8rem;text-align:left}
+@media(max-width:800px){.route-controls{grid-template-columns:1fr 1fr}.route-start form{max-width:none}}
+@media(max-width:560px){.route-start form{flex-wrap:wrap;border-radius:18px;padding:1rem}.route-start form button{width:100%}.route-controls,.route-detail form{grid-template-columns:1fr}.route-day{display:block}}
