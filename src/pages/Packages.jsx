@@ -66,7 +66,7 @@ export default function Packages() {
         title="A getaway for every kind of you."
       >
         From quick resets to the long way round. Pick a journey, then make it
-        yours.
+        yours.{" "}<Link className="text-button" to="/itineraries">Browse sample itineraries</Link>
       </Intro>
       <form
         className="search-bar"
@@ -182,7 +182,7 @@ export default function Packages() {
           {!filtered.length && !error && (
             <div className="panel empty">
               <h3>No trips match just yet.</h3>
-              <p>Try a different budget or create your own journey.</p>
+              <p>Try a different budget or <Link className="text-button" to={"/itineraries?q="+encodeURIComponent(query)}>search sample routes</Link>.</p>
               <Button secondary onClick={clear}>
                 Reset filters
               </Button>

@@ -1,3 +1,4 @@
+import RouteGuide from "./pages/Routes";
 import { useEffect, useState, createContext, useContext } from "react";
 import { Routes, Route, NavLink, Link, useLocation, useNavigate } from "react-router-dom";
 import { Menu, X } from "lucide-react";
@@ -93,6 +94,7 @@ export default function App() {
       <main id="main-content" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/itineraries" element={<RouteGuide />} />
           <Route path="/packages" element={<Packages />} />
           <Route path="/planner" element={<Planner />} />
           <Route path="/stories" element={<Stories />} />
@@ -120,6 +122,7 @@ export default function App() {
             <div>
               <div className="footer-links">
                 <Link to="/packages">Explore packages</Link>
+                <Link to="/itineraries">Find itineraries</Link>
                 <Link to="/planner">Build your trip</Link>
                 <Link to="/stories">Traveler stories</Link>
               </div>
